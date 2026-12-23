@@ -1,0 +1,25 @@
+name: Project C IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'sitemap.xml'
+      - 'column/*.html'
+      - '61c7ac095dd71c941209351328573023.txt'
+permissions:
+  contents: read
+jobs:
+  notify:
+    if: github.repository == 'Nexccess/souzoku-pathflow' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Notify IndexNow after verifying deployed content
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: python3 scripts/project-c-indexnow.py
