@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'sitemap.xml'
+      - '.github/project-c-indexnow-initial-retry'
       - 'column/*.html'
       - '61c7ac095dd71c941209351328573023.txt'
 permissions:
