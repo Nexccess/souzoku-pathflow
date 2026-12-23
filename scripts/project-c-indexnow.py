@@ -41,7 +41,7 @@ def main():
         file = "index.html" if p.path == "/" else p.path.lstrip("/")
         if file != "index.html" and not re.fullmatch(r"column/[a-z0-9-]+\.html",file):
             continue
-        if Path(file).is_file() and (file in changed or KEY_FILE in changed or ("sitemap.xml" in changed and url not in previous_urls)):
+        if Path(file).is_file() and (file in changed or KEY_FILE in changed or ".github/project-c-indexnow-initial-retry" in changed or ("sitemap.xml" in changed and url not in previous_urls)):
             selected[url] = Path(file).read_bytes()
     if not selected:
         print("INDEXNOW_NO_CHANGED_URLS")
